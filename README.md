@@ -1,33 +1,37 @@
-# olist-sql-portfolio
+# Olist E-Commerce: SQL Analysis
 
-SQL practice on relevant domain topics: analyst-style questions answered with SQL I wrote on the
-[Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-(about 100k orders from 2016 to 2018: orders, items, payments, reviews, customers, sellers, products).
+Business questions about a Brazilian online marketplace, answered with SQL. Each analysis
+states the question, shows the query, documents how the result was checked, and ends with
+a plain-language finding.
 
-## How each analysis is done
+> **Status:** work in progress. Analyses are added to the table below as they are completed.
 
-Every file in `reps/` follows the same steps (see `reps/_template.md`):
+## The data
 
-1. **Question**: the business question in plain language, with any terms defined first
-   (for example, what counts as a "late" delivery).
-2. **Tables**: which tables answer it, and why.
-3. **Grain**: what one row of the result represents.
-4. **Joins**: how the tables connect, and a check that joins don't duplicate rows (fan-out).
-5. **Validation**: written checks that the result is right, not just that the query runs.
-6. **Finding**: two or three sentences in business language.
+The [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+is a public set of about 100,000 real, anonymized orders placed on the Olist marketplace between
+2016 and 2018. It links orders to their items, payments, customer reviews, customers, sellers,
+and products, along with order timestamps from purchase through delivery.
 
-## Repo layout
+## Analyses
 
-```
-reps/        one file per analysis, numbered in the order written
-.gitignore   keeps the database and raw CSVs out of the repo
-```
+| # | Question | Area |
+|---|----------|------|
+| | *First analysis in progress* | |
 
-## Data
+## How each analysis is built
 
-The data is not stored here. Download it from Kaggle (link above) and load the CSVs into a local
-SQLite database. Queries are written for SQLite.
+Every analysis in [`reps/`](reps/) follows the same structure:
 
-## Status
+1. **Question**: the business question, with any ambiguous terms defined up front
+   (for example, exactly what counts as a "late" delivery).
+2. **Tables and grain**: which tables are used, and what one row of the result represents.
+3. **Joins**: how the tables connect, with a check that joins don't duplicate rows.
+4. **Query**: the SQL.
+5. **Validation**: written checks that the numbers are right, not just that the query runs.
+6. **Finding**: two or three sentences on what the result means for the business.
 
-In progress.
+## Running the queries
+
+The data isn't stored in this repo. To reproduce an analysis, download the CSVs from Kaggle
+and load them into a SQLite database; the queries are written for SQLite.
