@@ -1,0 +1,7 @@
+# Local data stays out of the repo
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+data/
+.DS_Store
